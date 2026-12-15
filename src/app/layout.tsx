@@ -1,5 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
+import { accentInitScript } from "@/lib/accent";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,12 +14,45 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+const SITE_URL = "https://samikshyachhetri.com.np";
+const TITLE = "Samikshya Baniya Chhetri — Full Stack Developer";
+const DESCRIPTION =
+  "Full stack developer at Sajilo Softwares in Kathmandu, building SajiloHMS (hotel management) and SajiloRMS (restaurant management & POS) with React, TypeScript and Node.js.";
+
 export const metadata: Metadata = {
-  title: "Samikshya Baniya Chhetri",
-  description:
-    "Welcome to the portfolio of Samikshya Baniya Chhetri, a passionate full-stack developer with expertise in modern web technologies like Next.js, Tailwind CSS, Prisma, and Express. Explore innovative projects like custom UI components, payroll systems, and creative Matter.js animations. With a strong focus on scalability and unique ideas, Samikshya thrives on building meaningful solutions and is always eager to learn and experiment. Dive into projects that blend creativity and functionality, showcasing a developer dedicated to crafting exceptional user experiences.",
-  keywords:
-    "Samikshya, Portfolio, Developer, Designer, Full Stack Developer, Frontend Developer, Backend Developer, UI/UX Designer, Samikshya, Baniya,Chhetri, Next.js Developer, Tailwind CSS Expert, Prisma Developer, Creative Animations, Matter.js Developer, Modern Web Solutions, Node.js Developer, Express.js Applications, Custom UI Components, Web Technology Projects",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "Samikshya Baniya Chhetri",
+    "Samikshya Chhetri",
+    "Full Stack Developer",
+    "Software Engineer Nepal",
+    "React Developer Kathmandu",
+    "Next.js Developer",
+    "Node.js Developer",
+    "TypeScript",
+    "SajiloHMS",
+    "SajiloRMS",
+    "Sajilo Softwares",
+    "Portfolio",
+  ],
+  authors: [{ name: "Samikshya Baniya Chhetri", url: SITE_URL }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Samikshya Baniya Chhetri",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    creator: "@Samuu_hehe",
+  },
 };
 
 export default function RootLayout({
@@ -26,12 +61,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* apply the saved primary colour before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: accentInitScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-zinc-950 antialiased`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          themes={["dark", "light"]}
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
