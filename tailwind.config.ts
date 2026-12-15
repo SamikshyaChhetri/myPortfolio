@@ -10,6 +10,18 @@ export default {
   theme: {
   	extend: {
   		colors: {
+  			// Theme-aware palette: values live in globals.css and flip between
+  			// dark (default) and light, so dark-first classes work in both themes.
+  			zinc: Object.fromEntries(
+  				['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((k) => [
+  					k,
+  					`rgb(var(--zinc-${k}) / <alpha-value>)`
+  				])
+  			),
+  			emerald: Object.fromEntries(
+  				['300', '400', '500'].map((k) => [k, `rgb(var(--emerald-${k}) / <alpha-value>)`])
+  			),
+  			white: 'rgb(var(--white) / <alpha-value>)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -55,6 +67,15 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
+  		},
+  		animation: {
+  			spotlight: 'spotlight 2s ease .75s 1 forwards'
+  		},
+  		keyframes: {
+  			spotlight: {
+  				'0%': { opacity: '0', transform: 'translate(-72%, -62%) scale(0.5)' },
+  				'100%': { opacity: '1', transform: 'translate(-50%, -40%) scale(1)' }
+  			}
   		}
   	}
   },

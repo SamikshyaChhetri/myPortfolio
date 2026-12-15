@@ -1,115 +1,110 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { FC } from "react";
-import { Button } from "./ui/button";
+import type { Project } from "./Projects";
+import { CardSpotlight } from "./ui/card-spotlight";
 
-interface ProjectsCardProps {
-  image: string;
-  desc: string;
-  link: string;
-  name?: string;
-  github: string;
-}
-
-const ProjectsCard: FC<ProjectsCardProps> = ({
-  image,
-  desc,
-  link,
-  name,
-  github,
+const ProjectsCard: FC<{ project: Project; compact?: boolean }> = ({
+  project,
+  compact = false,
 }) => {
+  const { name, desc, image, link, github, tags } = project;
+
+  if (compact) {
+    return (
+      <CardSpotlight className="h-full" radius={240}>
+        <div className="group flex h-full flex-col p-5">
+          <div className="flex items-start justify-between gap-4">
+            <h4 className="font-medium text-white">{name}</h4>
+            <div className="flex shrink-0 gap-1 text-zinc-500">
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} source code`}
+                className="rounded p-1 transition-colors hover:text-white"
+              >
+                <Icon icon="mdi:github" width="18" />
+              </a>
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} live demo`}
+                className="rounded p-1 transition-colors hover:text-white"
+              >
+                <Icon icon="lucide:arrow-up-right" width="18" />
+              </a>
+            </div>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">{desc}</p>
+          <div className="mt-auto pt-4">
+            {tags.map((t) => (
+              <span key={t} className="mr-2 font-mono text-xs text-zinc-500">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </CardSpotlight>
+    );
+  }
+
   return (
-    <motion.div
-      className="bg-slate-800/60 backdrop-blur-sm border border-slate-700/50 rounded-2xl overflow-hidden shadow-2xl group hover:bg-slate-800/80 transition-all duration-300"
-      whileHover={{
-        scale: 1.03,
-        y: -10,
-        boxShadow: "0 25px 50px rgba(0, 0, 0, 0.5)",
-      }}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="relative overflow-hidden">
-        <motion.img
-          src={image}
-          alt={name || "Project Image"}
-          className="w-full h-36 sm:h-44 md:h-48 object-cover transition-transform duration-500 group-hover:scale-110"
-          whileHover={{ scale: 1.05 }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </div>
-
-      <div className="p-4 sm:p-5 lg:p-6">
-        {name && (
-          <motion.h3
-            className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3 group-hover:text-purple-300 transition-colors duration-300"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            {name}
-          </motion.h3>
-        )}
-
-        <motion.p
-          className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5 lg:mb-6 line-clamp-3"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+    <CardSpotlight className="h-full">
+      <article className="group flex h-full flex-col">
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative block aspect-[16/10] overflow-hidden border-b border-white/5 bg-zinc-900"
         >
-          {desc}
-        </motion.p>
+          <Image
+            src={image}
+            alt={`${name} screenshot`}
+            fill
+            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </a>
 
-        <motion.div
-          className="flex gap-2 sm:gap-3"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <Button
-            className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white border-0 flex-1 group/btn text-xs sm:text-sm py-1.5 sm:py-2"
-            asChild
-          >
+        <div className="flex flex-1 flex-col p-6">
+          <div className="mb-3 flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <h3 className="text-lg font-semibold text-white">{name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">{desc}</p>
+
+          <div className="mt-auto flex items-center gap-5 pt-6 text-sm">
             <a
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 sm:gap-2"
+              className="inline-flex items-center gap-1.5 font-medium text-white transition-colors hover:text-emerald-300"
             >
-              <Icon
-                icon="solar:eye-linear"
-                width="16"
-                height="16"
-                className="sm:w-[18px] sm:h-[18px] group-hover/btn:scale-110 transition-transform duration-200"
-              />
-              Demo
+              Live demo
+              <Icon icon="lucide:arrow-up-right" width="16" />
             </a>
-          </Button>
-
-          <Button
-            variant="outline"
-            className="border-slate-600 text-gray-500 hover:bg-slate-700 hover:text-white hover:border-slate-500 flex-1 group/btn text-xs sm:text-sm py-1.5 sm:py-2"
-            asChild
-          >
             <a
               href={github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 sm:gap-2"
+              className="inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-white"
             >
-              <Icon
-                icon="line-md:github-loop"
-                width="16"
-                height="16"
-                className="sm:w-[18px] sm:h-[18px] group-hover/btn:scale-110 transition-transform duration-200"
-              />
-              GitHub
+              <Icon icon="mdi:github" width="16" />
+              Source
             </a>
-          </Button>
-        </motion.div>
-      </div>
-    </motion.div>
+          </div>
+        </div>
+      </article>
+    </CardSpotlight>
   );
 };
 

@@ -11,9 +11,98 @@ html {
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   overflow-x: hidden;
+}
+
+/* Portfolio theme palette (RGB triplets). Dark is the default look;
+   .light inverts the zinc scale so the same classes read well on white. */
+:root,
+.dark {
+  --zinc-50: 250 250 250;
+  --zinc-100: 244 244 245;
+  --zinc-200: 228 228 231;
+  --zinc-300: 212 212 216;
+  --zinc-400: 161 161 170;
+  --zinc-500: 113 113 122;
+  --zinc-600: 82 82 91;
+  --zinc-700: 63 63 70;
+  --zinc-800: 39 39 42;
+  --zinc-900: 24 24 27;
+  --zinc-950: 20 20 23;
+  --white: 255 255 255;
+  --emerald-300: 110 231 183;
+  --emerald-400: 52 211 153;
+  --emerald-500: 16 185 129;
+  --line: 255, 255, 255;
+}
+
+.light {
+  --zinc-50: 20 20 23;
+  --zinc-100: 24 24 27;
+  --zinc-200: 39 39 42;
+  --zinc-300: 63 63 70;
+  --zinc-400: 82 82 91;
+  --zinc-500: 113 113 122;
+  --zinc-600: 161 161 170;
+  --zinc-700: 212 212 216;
+  --zinc-800: 228 228 231;
+  --zinc-900: 244 244 245;
+  --zinc-950: 250 250 250;
+  --white: 20 20 23;
+  --emerald-300: 4 120 87;
+  --emerald-400: 5 150 105;
+  --emerald-500: 16 185 129;
+  --line: 0, 0, 0;
+}
+
+/* Primary colour presets (picked in the header; emerald is the default).
+   The variables keep their "emerald" names so existing classes follow along. */
+[data-accent="blue"] {
+  --emerald-300: 147 197 253;
+  --emerald-400: 96 165 250;
+  --emerald-500: 59 130 246;
+}
+.light[data-accent="blue"] {
+  --emerald-300: 29 78 216;
+  --emerald-400: 37 99 235;
+}
+[data-accent="violet"] {
+  --emerald-300: 196 181 253;
+  --emerald-400: 167 139 250;
+  --emerald-500: 139 92 246;
+}
+.light[data-accent="violet"] {
+  --emerald-300: 109 40 217;
+  --emerald-400: 124 58 237;
+}
+[data-accent="rose"] {
+  --emerald-300: 253 164 175;
+  --emerald-400: 251 113 133;
+  --emerald-500: 244 63 94;
+}
+.light[data-accent="rose"] {
+  --emerald-300: 190 18 60;
+  --emerald-400: 225 29 72;
+}
+[data-accent="amber"] {
+  --emerald-300: 252 211 77;
+  --emerald-400: 251 191 36;
+  --emerald-500: 245 158 11;
+}
+.light[data-accent="amber"] {
+  --emerald-300: 180 83 9;
+  --emerald-400: 217 119 6;
+}
+[data-accent="cyan"] {
+  --emerald-300: 103 232 249;
+  --emerald-400: 34 211 238;
+  --emerald-500: 6 182 212;
+}
+.light[data-accent="cyan"] {
+  --emerald-300: 14 116 144;
+  --emerald-400: 8 145 178;
 }
 
 @layer base {
@@ -228,5 +317,19 @@ body {
     to {
       background-position: 0% 0%;
     }
+  }
+}
+
+/* Respect the visitor's "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
